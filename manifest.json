@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "zen.lock",
   "name": "Zen Lock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "rover-001",
   "license": "MIT",
   "description": "Custom lock screen for Omarchy with dedicated wallpaper, avatar, blur, dim, and system actions.",

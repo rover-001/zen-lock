@@ -43,6 +43,11 @@ Item {
     return custom.length > 0 ? root.expandHome(custom) : ""
   })()
 
+  readonly property string displayName: (function() {
+    var custom = String(root.lockConfig.username || root.lockConfig.displayName || "").trim()
+    return custom.length > 0 ? custom : root.userName
+  })()
+
   readonly property bool locked: lockRequested || sessionLock.locked || sessionLock.secure
   readonly property bool authenticating: authenticatingPassword || fingerprintAuthenticating
 
@@ -340,6 +345,7 @@ Item {
         blurWallpaper: root.lockBlur
         darkenAmount: root.lockDarken
         avatarPath: root.avatarPath
+        displayName: root.displayName
         fingerprintConfigured: root.fingerprintConfigured
         authenticatingPassword: root.authenticatingPassword
         failureMessage: root.failureMessage
@@ -374,6 +380,7 @@ Item {
       blurWallpaper: root.lockBlur
       darkenAmount: root.lockDarken
       avatarPath: root.avatarPath
+      displayName: root.displayName
       fingerprintConfigured: root.fingerprintConfigured
       authenticatingPassword: false
       failureMessage: ""

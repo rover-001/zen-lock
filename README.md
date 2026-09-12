@@ -1,14 +1,24 @@
 # Zen Lock (`zen.lock`)
 
-A clean, customizable lock screen plugin for [Omarchy Linux](https://omarchy.org).
+[![Omarchy Plugin Marketplace](https://img.shields.io/badge/Omarchy_Marketplace-zen.lock-blue)](https://omarchyplugins.com/plugin.html?id=zen.lock)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-Cloned and enhanced from `omarchy.lock`, Zen Lock gives you full control over your lock screen aesthetics — including custom wallpapers, profile avatars, configurable backdrop blur/dimming, and display blanking controls.
+A clean, customizable lock screen plugin for [Omarchy Linux](https://omarchy.org). Listed on the [Omarchy Plugin Marketplace](https://omarchyplugins.com/plugin.html?id=zen.lock).
+
+Cloned and enhanced from `omarchy.lock`, Zen Lock gives you full control over your lock screen aesthetics — including custom wallpapers, customizable display username, profile avatars, configurable backdrop blur/dimming, and display blanking controls.
+
+---
+
+## Preview
+
+![Zen Lock Preview](preview.png)
 
 ---
 
 ## Features
 
 - 🖼️ **Dedicated Lock Wallpaper**: Set a custom wallpaper distinct from your desktop wallpaper.
+- 🏷️ **Custom Display Username**: Show your name or handle under the avatar independently of the UNIX user.
 - 👤 **Profile Picture Support**: Display your custom avatar or user photo (`~/Pictures/pfp.jpg` supported by default).
 - ✨ **Aesthetic Backdrop Effects**: Toggle background blur and fine-tune wallpaper dimming (0.0 to 1.0).
 - ⏱️ **Display Blanking Control**: Choose how fast the lock screen dims or blanks (with `dim` or `off` display power modes).
@@ -50,6 +60,9 @@ ln -sf ~/.config/omarchy/plugins/zen.lock/bin/zen-lock ~/.local/bin/zen-lock
 # Set a custom lock wallpaper
 zen-lock wallpaper ~/Pictures/Wallpapers/scenery.jpg
 
+# Set a custom display username (empty string resets to system default)
+zen-lock username "Rover"
+
 # Set a custom profile picture
 zen-lock pfp ~/Pictures/avatar.png
 
@@ -77,8 +90,9 @@ Configuration is stored in `~/.config/omarchy/zen-lock.json`:
 ```json
 {
   "wallpaper": "~/Pictures/lock.jpg",
+  "username": "Rover",
   "avatar": "~/Pictures/pfp.jpg",
-  "blur": true,
+  "blur": false,
   "darken": 0.25,
   "blankDelaySeconds": 30,
   "blank": "dim"
@@ -106,6 +120,13 @@ omarchy plugin remove zen.lock
 - [Omarchy Linux](https://omarchy.org)
 - Quickshell
 - Hyprland
+
+---
+
+## Marketplace
+
+- **Listing**: [https://omarchyplugins.com/plugin.html?id=zen.lock](https://omarchyplugins.com/plugin.html?id=zen.lock)
+- **Submission Issue**: [#6458](https://github.com/omacom/omarchy-plugin-marketplace/issues/6458)
 
 ---
 

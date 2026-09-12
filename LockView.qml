@@ -14,6 +14,7 @@ FocusScope {
   property bool blurWallpaper: true
   property real darkenAmount: 0.35
   property string avatarPath: ""
+  property string displayName: ""
   property bool fingerprintConfigured: false
   property bool authenticatingPassword: false
   property string failureMessage: ""
@@ -256,7 +257,7 @@ FocusScope {
 
     Text {
       anchors.horizontalCenter: parent.horizontalCenter
-      text: Quickshell.env("USER") || ""
+      text: root.displayName.length > 0 ? root.displayName : (Quickshell.env("USER") || "")
       color: "#e0ffffff"
       font.family: Style.font.family
       font.pixelSize: 16

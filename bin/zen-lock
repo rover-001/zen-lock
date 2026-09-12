@@ -10,6 +10,7 @@ usage() {
 Usage: zen-lock <command> [value]
 
   wallpaper [path]         Show the current lock wallpaper, or set a new one.
+  username [name]          Show the current lock username, or set a custom one (empty "" to reset).
   pfp [path]               Show the current lock profile picture, or set a new one.
                            Tip: drop pfp.jpg in ~/Pictures and it is picked up automatically.
   blur on|off              Blur the wallpaper behind the lock UI.
@@ -66,6 +67,23 @@ case "${1:-}" in
       echo "Lock wallpaper -> $2"
     else
       echo "Lock wallpaper: $(get wallpaper)"
+    fi
+    ;;
+  username|user)
+    if [[ $# -ge 2 ]]; then
+      setstr username "$2"
+      if [[ -n "$2" ]]; then
+        echo "Lock username -> $2"
+      else
+        echo "Lock username -> (reset to system default)"
+      fi
+    else
+      val=$(get username)
+      if [[ -n "$val" ]]; then
+        echo "Lock username: $val"
+      else
+        echo "Lock username: (default: $(whoami))"
+      fi
     fi
     ;;
   pfp)
