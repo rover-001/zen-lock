@@ -1,0 +1,120 @@
+#!/usr/bin/env bash
+# omarchy:summary=Adjust the zen.lock screen: wallpaper, pfp, blur, dim, blank delay
+set -euo pipefail
+
+CONFIG="$HOME/.config/omarchy/zen-lock.json"
+DEFAULTS='{"wallpaper":"~/Pictures/lock.jpg","blur":false,"darken":0.25,"avatar":"~/Pictures/pfp.jpg","blankDelaySeconds":30,"blank":"dim"}'
+
+usage() {
+  cat <<'EOF'
+Usage: zen-lock <command> [value]
+
+  wallpaper [path]         Show the current lock wallpaper, or set a new one.
+  pfp [path]               Show the current lock profile picture, or set a new one.
+                           Tip: drop pfp.jpg in ~/Pictures and it is picked up automatically.
+  blur on|off              Blur the wallpaper behind the lock UI.
+  darken <0..1>            How much the wallpaper is dimmed (0 = none, 1 = black).
+  blank <seconds>          How long the lock screen stays lit before it dims/blanks.
+  blank-mode dim|off       dim = fade to near-black but keep the screen on (default),
+                           off = actually turn the display/backlight off.
+  status                   Print the current full lock config.
+
+Examples:
+  zen-lock wallpaper ~/Downloads/new-wall.jpg
+  zen-lock pfp ~/Pictures/me.jpg
+  zen-lock blur on
+  zen-lock darken 0.3
+  zen-lock blank 60
+EOF
+}
+
+[[ -f "$CONFIG" ]] || cat > "$CONFIG" <<< "$DEFAULTS"
+
+push() {
+  omarchy-shell lock config "$(cat "$CONFIG")" >/dev/null 2>&1 || true
+}
+
+get() {
+  jq -r --arg key "$1" '.[$key] // ""' "$CONFIG"
+}
+
+setstr() {
+  local key="$1" value="$2"
+  jq --arg key "$key" --arg value "$value" '.[$key] = $value' "$CONFIG" > "$CONFIG.tmp"
+  mv "$CONFIG.tmp" "$CONFIG"
+  push
+}
+
+setnum() {
+  local key="$1" value="$2"
+  jq --arg key "$key" --argjson value "$value" '.[$key] = $value' "$CONFIG" > "$CONFIG.tmp"
+  mv "$CONFIG.tmp" "$CONFIG"
+  push
+}
+
+setbool() {
+  local key="$1" value="$2"
+  jq --arg key "$key" --argjson value "$value" '.[$key] = $value' "$CONFIG" > "$CONFIG.tmp"
+  mv "$CONFIG.tmp" "$CONFIG"
+  push
+}
+
+case "${1:-}" in
+  wallpaper)
+    if [[ -n "${2:-}" ]]; then
+      setstr wallpaper "$2"
+      echo "Lock wallpaper -> $2"
+    else
+      echo "Lock wallpaper: $(get wallpaper)"
+    fi
+    ;;
+  pfp)
+    if [[ -n "${2:-}" ]]; then
+      setstr avatar "$2"
+      echo "Lock profile picture -> $2"
+    else
+      echo "Lock profile picture: $(get avatar)"
+    fi
+    ;;
+  blur)
+    case "${2:-}" in
+      on) setbool blur true; echo "Blur -> on" ;;
+      off) setbool blur false; echo "Blur -> off" ;;
+      "") echo "Blur: $(get blur)" ;;
+      *) echo "Usage: zen-lock blur on|off" >&2; exit 1 ;;
+    esac
+    ;;
+  darken)
+    if [[ -n "${2:-}" ]]; then
+      setnum darken "$2"
+      echo "Darken -> $2"
+    else
+      echo "Darken: $(get darken)"
+    fi
+    ;;
+  blank)
+    if [[ -n "${2:-}" ]]; then
+      setnum blankDelaySeconds "$2"
+      echo "Blank delay -> $2 seconds"
+    else
+      echo "Blank delay: $(get blankDelaySeconds) seconds"
+    fi
+    ;;
+  blank-mode)
+    case "${2:-}" in
+      dim|off) setstr blank "$2"; echo "Blank mode -> $2" ;;
+      "") echo "Blank mode: $(get blank)" ;;
+      *) echo "Usage: zen-lock blank-mode dim|off" >&2; exit 1 ;;
+    esac
+    ;;
+  status)
+    jq . "$CONFIG"
+    ;;
+  help|--help|-h)
+    usage
+    ;;
+  *)
+    usage >&2
+    exit 1
+    ;;
+esac
