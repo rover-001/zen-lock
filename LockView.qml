@@ -292,6 +292,10 @@ FocusScope {
         anchors.verticalCenter: parent.verticalCenter
         height: parent.height
         verticalAlignment: TextInput.AlignVCenter
+        // Keep long passwords inside the pill: clip to the field and scroll
+        // with the cursor instead of drawing over the border and arrow.
+        clip: true
+        autoScroll: true
         color: "#f5ffffff"
         font.family: Style.font.family
         font.pixelSize: 13
